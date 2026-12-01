@@ -27,7 +27,7 @@ const courses = [
     slug: "playwright-javascript-course",
     duration: "8 weeks",
     mode: "Online",
-    points: ["JavaScript and TypeScript basics", "Playwright Test runner and POM", "Parallel runs, tracing and CI/CD"]
+    points: ["JavaScript and TypeScript basics", "Playwright Test runner and POM", "Parallel runs, tracing and CI/CD", "AI agents with Copilot and MCP"]
   },
   {
     title: "AI / LLM Testing",

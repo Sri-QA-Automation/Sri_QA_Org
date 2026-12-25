@@ -40,7 +40,7 @@
       <div class="hero-text">
         <p class="tag" id="week"></p>
         <h1>Practice Test <span>of the Week</span></h1>
-        <p>10 Python and Playwright interview questions, medium to advanced. Submit to see your score and the explanations.</p>
+        <p>10 Python and Playwright interview questions: 3 basic, 4 medium and 3 advanced. Submit to see your score and the explanations.</p>
       </div>
     </div>
   </section>
@@ -63,6 +63,18 @@
   const WEEK = "Week of 21 December 2026";
   // answer: 0 = first option, 1 = second, 2 = third, 3 = fourth
   const QUESTIONS = [
+    { level: "Basic", q: "Which of these Python data types is immutable?",
+      options: ["list", "dict", "tuple", "set"],
+      answer: 2,
+      explanation: "A tuple cannot be changed after it is created. Lists, dictionaries and sets can be modified." },
+    { level: "Basic", q: "Which is the correct order of the Playwright object hierarchy?",
+      options: ["Browser, then BrowserContext, then Page", "Page, then Browser, then BrowserContext", "BrowserContext, then Browser, then Page", "Browser, then Page, then BrowserContext"],
+      answer: 0,
+      explanation: "A browser can hold several isolated contexts, and each context can hold several pages (tabs)." },
+    { level: "Basic", q: "Which method is the usual way to replace the value of a text input?",
+      options: ["locator.check()", "locator.fill()", "locator.select_option()", "locator.hover()"],
+      answer: 1,
+      explanation: "fill() sets the input's value in one step. check() is for checkboxes and radio buttons, and select_option() is for select dropdowns." },
     { level: "Medium", q: "A page has three \"Delete\" buttons. What happens when this line runs?",
       code: 'page.get_by_role("button", name="Delete").click()',
       options: ["It clicks the first matching button", "It raises a strict mode violation error", "It clicks all three buttons one by one", "It clicks the last matching button"],
@@ -73,10 +85,6 @@
       options: ["assert cannot be used inside pytest tests", "is_visible() works only in the async API", "is_visible() checks once and does not wait", "CSS locators are not allowed in assertions"],
       answer: 2,
       explanation: "is_visible() returns immediately. Use expect(page.locator(\"#status\")).to_be_visible(), which retries until it passes or times out." },
-    { level: "Medium", q: "Which checks does Playwright wait for before a normal click()?",
-      options: ["Visible, stable, enabled and receives events", "Attached, editable, focused and in viewport", "Page load, network idle, visible and focused", "Visible, editable, checked and network idle"],
-      answer: 0,
-      explanation: "These are the actionability checks for click(). \"Editable\" is checked for actions such as fill(), and click() does not wait for network idle." },
     { level: "Medium", q: "Which code correctly captures a new tab opened by a link?",
       options: ['page.click("#help")\nnew_page = page.wait_for_tab()', 'new_page = page.click("#help")', 'page.click("#help")\nnew_page = context.pages[0]', 'with page.expect_popup() as info:\n    page.click("#help")\nnew_page = info.value'],
       answer: 3,
@@ -86,10 +94,6 @@
       options: ["['firefox']", "['chromium', 'firefox']", "['chromium']", "A TypeError is raised"],
       answer: 1,
       explanation: "A default value is created once, when the function is defined, so calls share the same list. Use browsers=None and create a new list inside the function." },
-    { level: "Advanced", q: "In the pytest-playwright plugin, what are the default scopes of the browser, context and page fixtures?",
-      options: ["All three are function scoped", "All three are session scoped", "browser is session; context and page are function", "browser and context are session; page is function"],
-      answer: 2,
-      explanation: "One browser is reused for the session, while each test gets a fresh context and page, which keeps cookies and storage isolated." },
     { level: "Advanced", q: "You want to log in once and reuse that session in new browser contexts. Which approach is right?",
       options: ["Save context.storage_state(path=...) and pass storage_state to new_context()", "Save page.content() to a file and load it with page.set_content()", "Keep the first page object in a global variable and share it", "Set the browser fixture scope to function and log in again"],
       answer: 0,
@@ -102,11 +106,7 @@
       code: '@pytest.fixture\ndef user(api):\n    new_user = api.create_user()\n    yield new_user\n    api.delete_user(new_user)',
       options: ["It is skipped because the test failed", "It still runs as part of fixture teardown", "It runs only if the test is rerun", "It runs before the failing assertion"],
       answer: 1,
-      explanation: "Once setup reaches yield, pytest runs the code after it during teardown, whether the test passed or failed. It does not run if setup fails before yield." },
-    { level: "Advanced", q: "A button opens a confirm() dialog. No dialog handler is registered. What happens on click?",
-      options: ["The dialog is accepted automatically", "The test pauses until someone closes it", "The dialog is dismissed automatically", "Playwright raises an error immediately"],
-      answer: 2,
-      explanation: "Playwright dismisses dialogs by default, so confirm() returns false. To accept it, register page.on(\"dialog\", lambda d: d.accept()) before the click." }
+      explanation: "Once setup reaches yield, pytest runs the code after it during teardown, whether the test passed or failed. It does not run if setup fails before yield." }
   ];
   // ===================================
 

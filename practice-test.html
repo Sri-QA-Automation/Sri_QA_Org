@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Practice Test of the Week: Python and Playwright Interview Questions | Sri QA Academy</title>
+  <meta name="description" content="Weekly practice test with Python and Playwright interview questions. Get your score and explanations instantly." />
+  <link rel="canonical" href="https://sriqaacademy.org/practice-test.html" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .quiz fieldset { border: 1px solid #e5e7eb; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 20px; min-width: 0; }
+    .q-head { font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+    .level { font-size: .75rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 1px; }
+    .quiz pre { background: #0b0b0b; color: #e5e7eb; padding: 12px 16px; border-radius: 10px; overflow-x: auto; margin: 0 0 12px; font-size: .88rem; }
+    .option { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; cursor: pointer; overflow-wrap: anywhere; }
+    .option input { width: auto; margin: 6px 0 0; flex-shrink: 0; }
+    .option.correct { background: #dcfce7; }
+    .option.wrong { background: #fee2e2; }
+    .explain { background: var(--light); border-radius: 8px; padding: 10px 14px; margin-top: 10px; }
+    #result { font-size: 1.4rem; font-weight: 800; color: var(--dark); text-align: center; margin: 20px 0; }
+    .actions { text-align: center; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="Sri QA Academy home"><img src="logo.png" alt="Sri QA Academy logo" class="logo-img" onerror="this.outerHTML='<span class=logo-mark>Sri<br>QA</span>'" /><span class="logo-text">Sri QA Academy</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+      <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="index.html#courses">All Courses</a>
+        <a href="playwright-python-course.html">Playwright Python</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero page-hero">
+    <div class="container narrow">
+      <div class="hero-text">
+        <p class="tag" id="week"></p>
+        <h1>Practice Test <span>of the Week</span></h1>
+        <p>10 Python and Playwright interview questions, medium to advanced. Submit to see your score and the explanations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <form id="quiz" class="quiz">
+        <div id="questions"></div>
+        <div class="actions"><button type="submit" class="btn" id="submit">Submit answers</button></div>
+      </form>
+      <div id="result" role="status" tabindex="-1"></div>
+      <div class="actions"><button type="button" class="btn btn-outline" id="retake" hidden>Try again</button></div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><p>&copy; <span id="year"></span> Sri QA Academy. All rights reserved.</p></div></footer>
+
+  <script>
+  // ===== CHANGE THESE EVERY WEEK =====
+  const WEEK = "Week of 21 December 2026";
+  // answer: 0 = first option, 1 = second, 2 = third, 3 = fourth
+  const QUESTIONS = [
+    { level: "Medium", q: "A page has three \"Delete\" buttons. What happens when this line runs?",
+      code: 'page.get_by_role("button", name="Delete").click()',
+      options: ["It clicks the first matching button", "It raises a strict mode violation error", "It clicks all three buttons one by one", "It clicks the last matching button"],
+      answer: 1,
+      explanation: "Locators are strict: an action that needs one element fails if several match. Narrow the locator with filter() or by chaining, or use first / nth() when position really matters." },
+    { level: "Medium", q: "Why can this assertion be flaky when the status message appears after a short delay?",
+      code: 'assert page.locator("#status").is_visible()',
+      options: ["assert cannot be used inside pytest tests", "is_visible() works only in the async API", "is_visible() checks once and does not wait", "CSS locators are not allowed in assertions"],
+      answer: 2,
+      explanation: "is_visible() returns immediately. Use expect(page.locator(\"#status\")).to_be_visible(), which retries until it passes or times out." },
+    { level: "Medium", q: "Which checks does Playwright wait for before a normal click()?",
+      options: ["Visible, stable, enabled and receives events", "Attached, editable, focused and in viewport", "Page load, network idle, visible and focused", "Visible, editable, checked and network idle"],
+      answer: 0,
+      explanation: "These are the actionability checks for click(). \"Editable\" is checked for actions such as fill(), and click() does not wait for network idle." },
+    { level: "Medium", q: "Which code correctly captures a new tab opened by a link?",
+      options: ['page.click("#help")\nnew_page = page.wait_for_tab()', 'new_page = page.click("#help")', 'page.click("#help")\nnew_page = context.pages[0]', 'with page.expect_popup() as info:\n    page.click("#help")\nnew_page = info.value'],
+      answer: 3,
+      explanation: "Start listening before the click so the event cannot be missed. context.pages[0] is normally the original page." },
+    { level: "Medium", q: "What is printed by the last line?",
+      code: 'def add_browser(name, browsers=[]):\n    browsers.append(name)\n    return browsers\n\nadd_browser("chromium")\nprint(add_browser("firefox"))',
+      options: ["['firefox']", "['chromium', 'firefox']", "['chromium']", "A TypeError is raised"],
+      answer: 1,
+      explanation: "A default value is created once, when the function is defined, so calls share the same list. Use browsers=None and create a new list inside the function." },
+    { level: "Advanced", q: "In the pytest-playwright plugin, what are the default scopes of the browser, context and page fixtures?",
+      options: ["All three are function scoped", "All three are session scoped", "browser is session; context and page are function", "browser and context are session; page is function"],
+      answer: 2,
+      explanation: "One browser is reused for the session, while each test gets a fresh context and page, which keeps cookies and storage isolated." },
+    { level: "Advanced", q: "You want to log in once and reuse that session in new browser contexts. Which approach is right?",
+      options: ["Save context.storage_state(path=...) and pass storage_state to new_context()", "Save page.content() to a file and load it with page.set_content()", "Keep the first page object in a global variable and share it", "Set the browser fixture scope to function and log in again"],
+      answer: 0,
+      explanation: "storage_state saves cookies and local storage. Session storage is not included, so apps that rely on it need extra handling. Keep the saved file out of Git." },
+    { level: "Advanced", q: "You need the UI to receive a 500 error from /api/users while the page loads. What should you do?",
+      options: ["Call page.goto() first, then register page.route()", "Use page.expect_response() and change its status", "Call page.reload() until the server returns 500", "Register page.route() with route.fulfill(status=500) before page.goto()"],
+      answer: 3,
+      explanation: "The route must exist before the request is sent. expect_response() only waits for and reads a response; it cannot change it." },
+    { level: "Advanced", q: "A test using this fixture fails on an assertion. What happens to the line after yield?",
+      code: '@pytest.fixture\ndef user(api):\n    new_user = api.create_user()\n    yield new_user\n    api.delete_user(new_user)',
+      options: ["It is skipped because the test failed", "It still runs as part of fixture teardown", "It runs only if the test is rerun", "It runs before the failing assertion"],
+      answer: 1,
+      explanation: "Once setup reaches yield, pytest runs the code after it during teardown, whether the test passed or failed. It does not run if setup fails before yield." },
+    { level: "Advanced", q: "A button opens a confirm() dialog. No dialog handler is registered. What happens on click?",
+      options: ["The dialog is accepted automatically", "The test pauses until someone closes it", "The dialog is dismissed automatically", "Playwright raises an error immediately"],
+      answer: 2,
+      explanation: "Playwright dismisses dialogs by default, so confirm() returns false. To accept it, register page.on(\"dialog\", lambda d: d.accept()) before the click." }
+  ];
+  // ===================================
+
+  const $ = id => document.getElementById(id);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  $("week").textContent = WEEK;
+  $("year").textContent = new Date().getFullYear();
+  $("menuToggle").addEventListener("click", () => $("navLinks").classList.toggle("open"));
+
+  QUESTIONS.forEach((item, i) => {
+    const box = make("fieldset");
+    box.append(make("div", "level", item.level), make("div", "q-head", (i + 1) + ". " + item.q));
+    if (item.code) box.append(make("pre", "", item.code));
+    item.options.forEach((text, j) => {
+      const label = make("label", "option");
+      const radio = make("input");
+      radio.type = "radio"; radio.name = "q" + i; radio.value = j; radio.required = true;
+      const span = make("span", "", text);
+      if (text.includes("\n")) span.style.cssText = "white-space:pre-wrap;font-family:monospace";
+      label.append(radio, span);
+      box.append(label);
+    });
+    const note = make("p", "explain", "Explanation: " + item.explanation);
+    note.hidden = true;
+    box.append(note);
+    $("questions").append(box);
+  });
+
+  $("quiz").addEventListener("submit", e => {
+    e.preventDefault();
+    let score = 0;
+    QUESTIONS.forEach((item, i) => {
+      const box = $("questions").children[i];
+      box.querySelectorAll("input").forEach((radio, j) => {
+        if (radio.checked && j === item.answer) score++;
+        if (j === item.answer) radio.parentElement.classList.add("correct");
+        else if (radio.checked) radio.parentElement.classList.add("wrong");
+        radio.disabled = true;
+      });
+      box.querySelector(".explain").hidden = false;
+    });
+    $("result").textContent = "Your score: " + score + " / " + QUESTIONS.length + " (" + Math.round(score * 100 / QUESTIONS.length) + "%)";
+    $("submit").hidden = true;
+    $("retake").hidden = false;
+    $("result").focus();
+  });
+  $("retake").addEventListener("click", () => location.reload());
+  </script>
+</body>
+</html>

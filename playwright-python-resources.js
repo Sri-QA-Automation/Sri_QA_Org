@@ -1,5 +1,5 @@
 // PUBLIC preview only. Full content lives in private Google Drive files shared view-only with approved emails.
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // same number as script.js
+const WHATSAPP_NUMBER = "916281326417"; // same number as script.js
 
 // All buttons open the private members folder. To open one file directly instead, paste that file's Drive link here.
 // One private Drive folder per section, each shared only with approved emails (Viewer).
@@ -49,3 +49,6 @@ const RESUME_PREVIEW = "Experienced Software Development Engineer in Test (SDET)
 
 // Visit counting
 document.head.appendChild(Object.assign(document.createElement("script"), { src: "tracker.js" }));
+
+// WhatsApp button
+document.head.appendChild(Object.assign(document.createElement("script"), { src: "whatsapp.js" }));

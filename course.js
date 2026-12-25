@@ -1,5 +1,5 @@
 // Shared script for the course pages
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // country code + number, no + or spaces (same as script.js)
+const WHATSAPP_NUMBER = "916281326417"; // country code + number, no + or spaces (same as script.js)
 
 function waLink(message) {
   return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
@@ -48,3 +48,6 @@ document.querySelectorAll("a.video-thumb[data-yt]").forEach(a => {
 
 // Visit counting
 document.head.appendChild(Object.assign(document.createElement("script"), { src: "tracker.js" }));
+
+// WhatsApp button
+document.head.appendChild(Object.assign(document.createElement("script"), { src: "whatsapp.js" }));

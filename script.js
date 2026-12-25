@@ -1,5 +1,5 @@
 // ====== EDIT THESE DETAILS ======
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // country code + number, no + or spaces
+const WHATSAPP_NUMBER = "916281326417"; // country code + number, no + or spaces
 
 const courses = [
   {
@@ -257,3 +257,6 @@ while (announceTrack.offsetWidth < window.innerWidth * 2) announceTrack.appendCh
 if (announceTrack.children.length % 2 === 1) announceTrack.appendChild(announceGroup.cloneNode(true));
 // Visit counting
 document.head.appendChild(Object.assign(document.createElement("script"), { src: "tracker.js" }));
+
+// WhatsApp button
+document.head.appendChild(Object.assign(document.createElement("script"), { src: "whatsapp.js" }));

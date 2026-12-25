@@ -255,3 +255,5 @@ const announceTrack = document.querySelector(".announce-track");
 const announceGroup = announceTrack.querySelector(".announce-group");
 while (announceTrack.offsetWidth < window.innerWidth * 2) announceTrack.appendChild(announceGroup.cloneNode(true));
 if (announceTrack.children.length % 2 === 1) announceTrack.appendChild(announceGroup.cloneNode(true));
+// Visit counting
+document.head.appendChild(Object.assign(document.createElement("script"), { src: "tracker.js" }));

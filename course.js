@@ -45,3 +45,6 @@ document.querySelectorAll("a.video-thumb[data-yt]").forEach(a => {
     a.replaceWith(box);
   });
 });
+
+// Visit counting
+document.head.appendChild(Object.assign(document.createElement("script"), { src: "tracker.js" }));

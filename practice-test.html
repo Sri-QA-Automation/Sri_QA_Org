@@ -19,6 +19,7 @@
     .explain { background: var(--light); border-radius: 8px; padding: 10px 14px; margin-top: 10px; }
     #result { font-size: 1.4rem; font-weight: 800; color: var(--dark); text-align: center; margin: 20px 0; }
     .actions { text-align: center; }
+    .quiz label[for] { display: block; font-weight: 600; margin-bottom: 4px; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -48,16 +49,26 @@
   <section class="section">
     <div class="container narrow">
       <form id="quiz" class="quiz">
+        <fieldset>
+          <label for="name">Your name</label>
+          <input type="text" id="name" maxlength="60" autocomplete="name" required />
+          <label for="email">Email</label>
+          <input type="email" id="email" maxlength="90" autocomplete="email" required />
+          <p>Your name, email, score and time taken are saved for the weekly ranking. Only your first attempt is ranked.</p>
+        </fieldset>
         <div id="questions"></div>
         <div class="actions"><button type="submit" class="btn" id="submit">Submit answers</button></div>
       </form>
       <div id="result" role="status" tabindex="-1"></div>
+      <p class="actions" id="saved" role="status"></p>
+      <div class="actions"><button type="button" class="btn" id="resend" hidden>Send my score again</button></div>
       <div class="actions"><button type="button" class="btn btn-outline" id="retake" hidden>Try again</button></div>
     </div>
   </section>
 
   <footer class="footer"><div class="container"><p>&copy; <span id="year"></span> Sri QA Academy. All rights reserved.</p></div></footer>
 
+  <script src="tracker.js"></script>
   <script>
   // ===== CHANGE THESE EVERY WEEK =====
   const WEEK = "Week of 21 December 2026";
@@ -135,8 +146,25 @@
     $("questions").append(box);
   });
 
+  const started = Date.now();
+  let entry;
+  async function save() {
+    $("resend").hidden = true;
+    $("saved").textContent = "Saving your score...";
+    try {
+      const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(entry) });
+      if (!(await res.json()).ok) throw new Error("not saved");
+      $("saved").textContent = "Score saved. Ranks will be shared on Monday.";
+    } catch (err) {
+      $("saved").textContent = "Your score was not saved. Check your internet and send it again.";
+      $("resend").hidden = false;
+    }
+  }
+  $("resend").addEventListener("click", save);
+
   $("quiz").addEventListener("submit", e => {
     e.preventDefault();
+    const seconds = Math.round((Date.now() - started) / 1000);
     let score = 0;
     QUESTIONS.forEach((item, i) => {
       const box = $("questions").children[i];
@@ -152,6 +180,9 @@
     $("submit").hidden = true;
     $("retake").hidden = false;
     $("result").focus();
+    $("name").disabled = $("email").disabled = true;
+    entry = { type: "result", week: WEEK, name: $("name").value, email: $("email").value, score, total: QUESTIONS.length, seconds };
+    save();
   });
   $("retake").addEventListener("click", () => location.reload());
   </script>

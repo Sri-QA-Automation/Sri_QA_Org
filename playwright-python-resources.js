@@ -46,3 +46,6 @@ const QA_PREVIEW = [
 "What is Playwright?|An open-source tool by Microsoft for reliable cross-browser end-to-end automation."
 ];
 const RESUME_PREVIEW = "Experienced Software Development Engineer in Test (SDET) with over 6 years of expertise in ensuring software quality through scalable test automation and modern AI-assisted engineering practices. Proficient in Playwright with Python, specializing in UI automation, REST API testing, database validation, and CI/CD integration.";
+
+// Visit counting
+document.head.appendChild(Object.assign(document.createElement("script"), { src: "tracker.js" }));

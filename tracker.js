@@ -1,5 +1,5 @@
 // Paste your Google Apps Script web app URL between the quotes. This is the only place it is needed.
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0n-5BgmvpF9iT6mYz2Q9kzLxjgw_Zk0gqHgIHOPgEZnKlRGoISRAoHgPbfmE2dM7i/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFHDwxjmHpyA_UAtOsIkFSxzsbH6uzK0rGSBUz0y6ddtV2zjjopH22_Rg-TO2dMYk/exec";
 
 (function () {
   if (!SCRIPT_URL) return;

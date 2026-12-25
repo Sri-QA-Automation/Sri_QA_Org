@@ -54,7 +54,9 @@
           <input type="text" id="name" maxlength="60" autocomplete="name" required />
           <label for="email">Email</label>
           <input type="email" id="email" maxlength="90" autocomplete="email" required />
-          <p>Your name, email, score and time taken are saved for the weekly ranking. Only your first attempt is ranked.</p>
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" maxlength="18" autocomplete="tel" required pattern="\+?[0-9 ]{10,17}" title="Enter at least 10 digits. Add the country code if outside India." />
+          <p>Your name, email, phone number, score and time taken are saved for the weekly ranking. Sri QA Academy may message you on your phone number about your result. Only your first attempt is ranked.</p>
         </fieldset>
         <div id="questions"></div>
         <div class="actions"><button type="submit" class="btn" id="submit">Submit answers</button></div>
@@ -180,8 +182,8 @@
     $("submit").hidden = true;
     $("retake").hidden = false;
     $("result").focus();
-    $("name").disabled = $("email").disabled = true;
-    entry = { type: "result", week: WEEK, name: $("name").value, email: $("email").value, score, total: QUESTIONS.length, seconds };
+    $("name").disabled = $("email").disabled = $("phone").disabled = true;
+    entry = { type: "result", week: WEEK, name: $("name").value, email: $("email").value, phone: $("phone").value, score, total: QUESTIONS.length, seconds };
     save();
   });
   $("retake").addEventListener("click", () => location.reload());

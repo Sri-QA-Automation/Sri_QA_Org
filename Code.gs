@@ -13,11 +13,13 @@ function doPost(e) {
         .appendRow([time, "Week " + monday(now), clean(d.page), clean(d.visitor)]);
     } else if (d.type === "result") {
       const score = Number(d.score), total = Number(d.total), seconds = Number(d.seconds);
+      const phone = String(d.phone || "").replace(/\D/g, "");
       const valid = Number.isInteger(score) && Number.isInteger(total) && total > 0 && total <= 100 &&
-        score >= 0 && score <= total && seconds >= 0 && clean(d.name) && clean(d.email);
+        score >= 0 && score <= total && seconds >= 0 && clean(d.name) && clean(d.email) &&
+        phone.length >= 10 && phone.length <= 15;
       if (!valid) return reply(false);
-      sheet("Results", ["Time", "Test", "Name", "Email", "Score", "Total", "Seconds"])
-        .appendRow([time, clean(d.week), clean(d.name), clean(d.email).toLowerCase(), score, total, seconds]);
+      sheet("Results", ["Time", "Test", "Name", "Email", "Score", "Total", "Seconds", "Phone"])
+        .appendRow([time, clean(d.week), clean(d.name), clean(d.email).toLowerCase(), score, total, seconds, phone]);
       buildRanking();
     } else {
       return reply(false);
@@ -33,18 +35,18 @@ function doPost(e) {
 function buildRanking() {
   const seen = {}, tests = {};
   rows("Results").forEach(r => {
-    const [, test, name, email, score, total, seconds] = r;
-    const key = test + "|" + email;
-    if (seen[key]) return;
-    seen[key] = true;
-    (tests[test] = tests[test] || []).push({ name, email, score, total, seconds });
+    const [, test, name, email, score, total, seconds, phone] = r;
+    const byEmail = test + "|" + email, byPhone = test + "|" + phone;
+    if (seen[byEmail] || (phone && seen[byPhone])) return;
+    seen[byEmail] = seen[byPhone] = true;
+    (tests[test] = tests[test] || []).push({ name, email, phone, score, total, seconds });
   });
   const out = [];
   Object.keys(tests).reverse().forEach(test => {
     tests[test].sort((a, b) => b.score - a.score || a.seconds - b.seconds)
-      .forEach((p, i) => out.push([test, i + 1, p.name, p.email, p.score + " / " + p.total, p.seconds]));
+      .forEach((p, i) => out.push([test, i + 1, p.name, p.email, p.score + " / " + p.total, p.seconds, p.phone]));
   });
-  write("Ranking", ["Test", "Rank", "Name", "Email", "Score", "Seconds"], out);
+  write("Ranking", ["Test", "Rank", "Name", "Email", "Score", "Seconds", "Phone"], out);
 }
 
 function buildSummary() {
@@ -67,6 +69,7 @@ function sheet(name, header) {
     s.appendRow(header);
     s.setFrozenRows(1);
   }
+  s.getRange(1, 1, 1, header.length).setValues([header]);
   return s;
 }
 
